@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+        
+      
+
+        function CounterButton({ counter, setCounter }){
+
+          
+
+          function updateCounter(){
+
+                
+            setCounter(counter + 1);    
+          }
+
+            
+          
+          return (
+            <>
+              <button onClick={updateCounter}>Clicked {counter} times</button>
+              
+            </>
+          );
+        }
+
+      function RestButton({ setCounter }){
+
+        function resetCounters(){
+          setCounter(0);
+        }
+
+        return(
+          <button onClick={resetCounters}>Reset Counter</button>
+        )
+
+      }
+      function CounterButtons(){
+
+        const [counter, setCounter] = React.useState(0);
+        return (
+
+          <>
+            <CounterButton counter={counter} setCounter={setCounter}/>
+            <CounterButton counter={counter} setCounter={setCounter}/>
+            <CounterButton counter={counter} setCounter={setCounter}/>
+            <RestButton setCounter={setCounter}/>
+          </>
+
+        );
+      }
+      
+      function App() {
+
+         return (
+                      <CounterButtons/>
+                       
+          );
+
+      } 
+      
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
